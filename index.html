@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS CRYPTO — Demo</title>
+<style>
+:root{--bg:#050a13;--panel:#0b1728;--panel2:#10233a;--blue:#168bff;--cyan:#52c7ff;--muted:#91a6c0;--white:#f4f8ff;--green:#25d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#0b2b50 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #1b3553;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:1.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#168bff,#063c83);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #087bff44}
+select,input{background:#091525;color:var(--white);border:1px solid #29425f;border-radius:10px;padding:12px;width:100%;outline:none}select{width:auto;min-width:155px}.hero{padding:48px 0 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center}
+.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:12px 0}.hero h1 span{color:var(--blue)}.sub{color:var(--muted);max-width:620px}
+.panel{background:linear-gradient(145deg,#10233a,#091321);border:1px solid #1e3a5c;border-radius:20px;padding:22px;box-shadow:0 18px 55px #0005}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.stat{background:#091525;border:1px solid #1b3553;border-radius:14px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.green{color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.section-title{margin:0 0 15px;font-size:18px}.coins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.coin{border:1px solid #29425f;background:#091525;border-radius:13px;padding:13px;text-align:center}.coin b{display:block}.coin span{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:11px;padding:13px 17px;background:linear-gradient(100deg,#087bff,#16a4ff);color:white;font-weight:800;cursor:pointer;width:100%;margin-top:12px}.btn.secondary{background:#10233a;border:1px solid #315579}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.row{display:flex;justify-content:space-between;gap:10px;margin:9px 0;color:var(--muted)}.row strong{color:var(--white)}.total{font-size:25px;color:var(--green)!important}.notice{border:1px solid #725b27;background:#251e0d;color:#f2d58a;padding:13px 15px;border-radius:12px;font-size:13px;margin:18px 0}
+footer{border-top:1px solid #1b3553;margin-top:30px;padding:20px 0;color:var(--muted);font-size:12px;text-align:center}
+[dir=rtl] body,[dir=rtl] .panel{text-align:right}[dir=rtl] .brand{letter-spacing:0}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:32px}.coins{grid-template-columns:repeat(2,1fr)}.wrap{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">₿</div><span>NEXUS CRYPTO</span></div>
+  <select id="language" aria-label="Select language">
+    <option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option>
+    <option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option>
+    <option value="ru">🇷🇺 Русский</option><option value="ar">🇸🇦 العربية</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-i18n="eyebrow">DIGITAL ASSETS • MARKET INSIGHTS</div>
+    <h1 data-i18n="headline">TRADE THE <span>FUTURE.</span></h1>
+    <p class="sub" data-i18n="sub">A premium crypto dashboard concept for market education, analysis and account tools.</p>
+  </div>
+  <div class="panel">
+    <div class="eyebrow" data-i18n="market">MARKET SNAPSHOT</div>
+    <div class="stats">
+      <div class="stat"><small>BTC / USD</small><strong>$—</strong><span class="green" data-i18n="demo">Demo data</span></div>
+      <div class="stat"><small>ETH / USD</small><strong>$—</strong><span class="green" data-i18n="demo">Demo data</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="notice" data-i18n="notice">DEMO ONLY: This prototype does not accept deposits, connect wallets, store passwords, or process real payments. Do not send cryptocurrency to any address shown by a demo.</div>
+
+<section class="grid">
+  <div class="panel">
+    <h2 class="section-title" data-i18n="account">ACCOUNT ACCESS — DEMO</h2>
+    <div class="field"><label data-i18n="email">Email</label><input type="email" placeholder="name@example.com" autocomplete="off"></div>
+    <div class="field"><label data-i18n="password">Password</label><input type="password" placeholder="Demo only" autocomplete="new-password"></div>
+    <button class="btn" onclick="alert(t('loginDemo'))" data-i18n="signin">SIGN IN (DEMO)</button>
+    <button class="btn secondary" onclick="alert(t('registerDemo'))" data-i18n="create">CREATE ACCOUNT (DEMO)</button>
+  </div>
+
+  <div class="panel">
+    <h2 class="section-title" data-i18n="deposit">DEPOSIT BONUS CALCULATOR</h2>
+    <div class="field"><label data-i18n="amount">Example amount (USD)</label><input id="amount" type="number" min="1" step="0.01" value="10"></div>
+    <div class="row"><span data-i18n="depositAmount">Example amount</span><strong id="base">$10.00</strong></div>
+    <div class="row"><span data-i18n="bonus">Illustrative 30% bonus</span><strong id="bonus" class="green">$3.00</strong></div>
+    <div class="row"><span data-i18n="total">Illustrative total</span><strong id="total" class="total">$13.00</strong></div>
+    <p class="sub" style="font-size:12px" data-i18n="bonusNote">Illustration only. No funds or bonus are issued by this demo.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title" data-i18n="methods">PLANNED PAYMENT ASSETS</h2>
+  <div class="coins">
+    <div class="coin">₮ <b>USDT</b><span>Network must be specified</span></div>
+    <div class="coin">₿ <b>BTC</b><span>Bitcoin network</span></div>
+    <div class="coin">Ł <b>LTC</b><span>Litecoin network</span></div>
+    <div class="coin">Ξ <b>ETH</b><span>Ethereum network</span></div>
+    <div class="coin">◎ <b>SOL</b><span>Solana network</span></div>
+    <div class="coin">◆ <b>BNB</b><span>BNB network</span></div>
+  </div>
+</section>
+<footer data-i18n="footer">NEXUS CRYPTO • Interface prototype • Not a financial service</footer>
+</div>
+<script>
+const dict={
+en:{eyebrow:"DIGITAL ASSETS • MARKET INSIGHTS",headline:'TRADE THE <span>FUTURE.</span>',sub:"A premium crypto dashboard concept for market education, analysis and account tools.",market:"MARKET SNAPSHOT",demo:"Demo data",notice:"DEMO ONLY: This prototype does not accept deposits, connect wallets, store passwords, or process real payments. Do not send cryptocurrency to any address shown by a demo.",account:"ACCOUNT ACCESS — DEMO",email:"Email",password:"Password",signin:"SIGN IN (DEMO)",create:"CREATE ACCOUNT (DEMO)",deposit:"DEPOSIT BONUS CALCULATOR",amount:"Example amount (USD)",depositAmount:"Example amount",bonus:"Illustrative 30% bonus",total:"Illustrative total",bonusNote:"Illustration only. No funds or bonus are issued by this demo.",methods:"PLANNED PAYMENT ASSETS",footer:"NEXUS CRYPTO • Interface prototype • Not a financial service",loginDemo:"Demo only — no account was created or accessed.",registerDemo:"Demo only — registration is not connected."},
+zh:{eyebrow:"数字资产 • 市场洞察",headline:'交易<span>未来。</span>',sub:"用于市场教育、分析和账户工具的高级加密货币仪表板概念。",market:"市场概览",demo:"演示数据",notice:"仅供演示：此原型不接受存款、不连接钱包、不保存密码，也不处理真实付款。",account:"账户登录 — 演示",email:"电子邮箱",password:"密码",signin:"登录（演示）",create:"创建账户（演示）",deposit:"存款奖励计算器",amount:"示例金额（美元）",depositAmount:"示例金额",bonus:"示例 30% 奖励",total:"示例总额",bonusNote:"仅供说明；本演示不会发放资金或奖励。",methods:"计划支持的支付资产",footer:"NEXUS CRYPTO • 界面原型 • 非金融服务",loginDemo:"仅供演示 — 未创建或登录账户。",registerDemo:"仅供演示 — 注册功能尚未连接。"},
+es:{eyebrow:"ACTIVOS DIGITALES • ANÁLISIS DE MERCADO",headline:'OPERA EL <span>FUTURO.</span>',sub:"Concepto de panel prémium para educación, análisis y herramientas de cuenta.",market:"RESUMEN DEL MERCADO",demo:"Datos de demostración",notice:"SOLO DEMO: este prototipo no acepta depósitos, conecta monederos ni procesa pagos reales.",account:"ACCESO A LA CUENTA — DEMO",email:"Correo electrónico",password:"Contraseña",signin:"INICIAR SESIÓN (DEMO)",create:"CREAR CUENTA (DEMO)",deposit:"CALCULADORA DE BONO",amount:"Importe de ejemplo (USD)",depositAmount:"Importe de ejemplo",bonus:"Bono ilustrativo del 30%",total:"Total ilustrativo",bonusNote:"Solo ilustrativo; esta demo no emite fondos ni bonos.",methods:"ACTIVOS DE PAGO PREVISTOS",footer:"NEXUS CRYPTO • Prototipo • No es un servicio financiero",loginDemo:"Solo demo: no se creó ni abrió ninguna cuenta.",registerDemo:"Solo demo: el registro no está conectado."},
+fr:{eyebrow:"ACTIFS NUMÉRIQUES • ANALYSE DU MARCHÉ",headline:'TRADEZ LE <span>FUTUR.</span>',sub:"Concept de tableau de bord premium pour l’éducation, l’analyse et les outils de compte.",market:"APERÇU DU MARCHÉ",demo:"Données de démonstration",notice:"DÉMO UNIQUEMENT : ce prototype n’accepte aucun dépôt, ne connecte aucun portefeuille et ne traite aucun paiement réel.",account:"ACCÈS AU COMPTE — DÉMO",email:"E-mail",password:"Mot de passe",signin:"SE CONNECTER (DÉMO)",create:"CRÉER UN COMPTE (DÉMO)",deposit:"CALCULATEUR DE BONUS",amount:"Montant fictif (USD)",depositAmount:"Montant fictif",bonus:"Bonus indicatif de 30 %",total:"Total indicatif",bonusNote:"Illustration uniquement ; aucun fonds ni bonus n’est émis.",methods:"ACTIFS DE PAIEMENT PRÉVUS",footer:"NEXUS CRYPTO • Prototype • Pas un service financier",loginDemo:"Démo uniquement — aucun compte créé ou ouvert.",registerDemo:"Démo uniquement — inscription non connectée."},
+ru:{eyebrow:"ЦИФРОВЫЕ АКТИВЫ • ОБЗОР РЫНКА",headline:'ТОРГУЙ <span>БУДУЩИМ.</span>',sub:"Концепция премиальной панели для обучения рынку, анализа и инструментов аккаунта.",market:"ОБЗОР РЫНКА",demo:"Демо-данные",notice:"ТОЛЬКО ДЕМО: прототип не принимает депозиты, не подключает кошельки и не обрабатывает реальные платежи.",account:"ДОСТУП К АККАУНТУ — ДЕМО",email:"Электронная почта",password:"Пароль",signin:"ВОЙТИ (ДЕМО)",create:"СОЗДАТЬ АККАУНТ (ДЕМО)",deposit:"КАЛЬКУЛЯТОР БОНУСА",amount:"Пример суммы (USD)",depositAmount:"Пример суммы",bonus:"Условный бонус 30%",total:"Условный итог",bonusNote:"Только пример; демо не начисляет средства или бонусы.",methods:"ПЛАНИРУЕМЫЕ ПЛАТЁЖНЫЕ АКТИВЫ",footer:"NEXUS CRYPTO • Прототип интерфейса • Не финансовый сервис",loginDemo:"Демо: аккаунт не создан и вход не выполнен.",registerDemo:"Демо: регистрация не подключена."},
+ar:{eyebrow:"الأصول الرقمية • رؤى السوق",headline:'تداول <span>المستقبل.</span>',sub:"تصميم لوحة تحكم مميزة للتثقيف والتحليل وأدوات الحساب.",market:"لمحة عن السوق",demo:"بيانات تجريبية",notice:"للعرض التجريبي فقط: لا يقبل هذا النموذج الإيداعات ولا يتصل بالمحافظ ولا يعالج المدفوعات الحقيقية.",account:"الدخول إلى الحساب — تجريبي",email:"البريد الإلكتروني",password:"كلمة المرور",signin:"تسجيل الدخول (تجريبي)",create:"إنشاء حساب (تجريبي)",deposit:"حاسبة مكافأة الإيداع",amount:"مبلغ افتراضي (دولار)",depositAmount:"المبلغ الافتراضي",bonus:"مكافأة افتراضية 30٪",total:"الإجمالي الافتراضي",bonusNote:"للتوضيح فقط؛ لا يتم إصدار أموال أو مكافآت في هذا النموذج.",methods:"أصول الدفع المخطط لها",footer:"NEXUS CRYPTO • نموذج واجهة • ليست خدمة مالية",loginDemo:"عرض تجريبي فقط — لم يتم إنشاء حساب أو الدخول إليه.",registerDemo:"عرض تجريبي فقط — التسجيل غير متصل."}
+};
+let lang="en";function t(k){return dict[lang][k]||dict.en[k]}
+function setLanguage(v){lang=v;document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.innerHTML=t(k)});}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+function calc(){let n=Math.max(0,Number(document.getElementById("amount").value)||0);document.getElementById("base").textContent="$"+n.toFixed(2);document.getElementById("bonus").textContent="$"+(n*.3).toFixed(2);document.getElementById("total").textContent="$"+(n*1.3).toFixed(2)}
+document.getElementById("amount").addEventListener("input",calc);calc();
+</script>
+</body></html>
